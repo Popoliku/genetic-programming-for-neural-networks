@@ -3,9 +3,6 @@ from abc import ABC, abstractmethod
 import random
 
 class Initializer(ABC):
-    def __init__(self, grammar, allow_duplicates=True):
-        self.grammar = grammar
-        self.allow_duplicates = allow_duplicates
 
     @abstractmethod
     def derive(self):
@@ -26,8 +23,9 @@ class Initializer(ABC):
 
 class StandardInitializer(Initializer):
     def __init__(self, grammar, max_depth, allow_duplicates=True):
-        super().__init__(grammar, allow_duplicates)
-        self.max_depth = max_depth
+            self.grammar = grammar
+            self.allow_duplicates = allow_duplicates
+            self.max_depth = max_depth
 
     def derive(self):
         return self._derive(self.grammar.start, self.max_depth)

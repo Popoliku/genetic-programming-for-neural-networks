@@ -2,7 +2,7 @@
 from tensorflow import keras
 
 def train(model, x_train, y_train, epochs=40, batch_size=32, lr=0.001, verbose=0, validation_split=0.2):
-    model.compile(optimizer=keras.optimizers.Adam(learning_rate=lr), loss='categorical_crossentropy', metrics=['accuracy'])
+    model.compile(optimizer=keras.optimizers.Adam(learning_rate=lr), loss='categorical_crossentropy', metrics=['accuracy'], run_eagerly=True)
     callbacks = [
         keras.callbacks.EarlyStopping(monitor='val_accuracy', patience=10, restore_best_weights=True),
         keras.callbacks.ReduceLROnPlateau(monitor='val_accuracy', factor=0.1, patience=5, min_lr=1e-8),
