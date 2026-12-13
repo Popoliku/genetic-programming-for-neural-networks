@@ -19,8 +19,6 @@ class TournamentSelection(Selector):
         selected = []
         for _ in range(k):
             candidatos = random.sample(range(n), self.tournament_size)
-            pos = np.argmin(fitnesses[i] for i in candidatos)
-            ganador = candidatos[pos]
-        selected.append(population[ganador])
+            ganador = min(candidatos, key=lambda i: fitnesses[i])
+            selected.append(population[ganador])
         return selected
-
